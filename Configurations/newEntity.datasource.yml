@@ -1,0 +1,32 @@
+id: 12d1040c-a96f-4700-9516-a1d083492cf3
+type: datasource
+name: NewEntityDatasource
+description: Datasource for managing New Entity
+rootEntity: NewEntity
+mode: ReadWrite
+includeAllFields: true
+allowPersistence: true
+sort:
+- field: invoiceDate
+  direction: Ascending
+- field: description
+  direction: Descending
+pageSize: 25
+fields:
+- name: invoiceRows
+  type: InvoiceRowEntity
+  isArray: true
+  isOptional: true
+  includeAllFields: true
+  allowPersistence: true
+  fields:
+  - name: product
+    type: ProductEntity
+    isArray: false
+    includeAllFields: false
+    isOptional: true
+    fields:
+    - name: name
+    - name: description
+    - name: suggestedPrice
+    - name: availableItems
